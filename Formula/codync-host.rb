@@ -4,7 +4,7 @@
 class CodyncHost < Formula
   desc "Host that runs coding agents (Claude Code, Codex, Cursor…) as Codync bots"
   homepage "https://www.codync.dev"
-  version "2.60.0"
+  version "2.63.0"
   license "Apache-2.0"
 
   base = "https://github.com/leepokai/Codync/releases/download/v#{version}/codync-host"
@@ -12,22 +12,22 @@ class CodyncHost < Formula
   on_macos do
     on_arm do
       url "#{base}-macos-arm64.tar.gz"
-      sha256 "cd2a7912054ede7d7a5bc9ccf416b824b634c953f0c5e53078d32b0628e76254"
+      sha256 "ee5155989a7fa10131036618c67deea67db6231dee61ff61886c000f5e50e6ca"
     end
     on_intel do
       url "#{base}-macos-x86_64.tar.gz"
-      sha256 "949e87bc0232d6ed5a995a6aafe84f8910210acee9ce57c97edeb13b872016fe"
+      sha256 "f09174a75d2d207fed6ecb548e3432afbe624e473010700f1da08ced70767332"
     end
   end
 
   on_linux do
     on_arm do
       url "#{base}-linux-arm64.tar.gz"
-      sha256 "eb21162eb5d414eff03a0197e362a5cac21d8bd407c2c0fbdf3f27a3583df689"
+      sha256 "f068cdde01c0b7d86d8c1764892eca213538220f3d89773ce31a717ac4f11281"
     end
     on_intel do
       url "#{base}-linux-x86_64.tar.gz"
-      sha256 "f2527ad0ef9351de21cd5f69e140cb78222bdf407e451905cff3249c0cb2404c"
+      sha256 "c68f0d2aa541292a3da3ab945c41b52e3392b7115b5c4a8d6ea423df042b8b94"
     end
   end
 
