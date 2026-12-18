@@ -1,8 +1,8 @@
 # Homebrew cask template for the leepokai/homebrew-codync tap.
 # tools/release-gate.py fills in the version and the DMG's sha256 of the release it marks latest.
 cask "codync" do
-  version "2.64.0"
-  sha256 "ce3add4adc931d46876640010fde12000f0f1237a0eaab0bbe08d811ce26ed39"
+  version "2.64.3"
+  sha256 "32677ec4757117fde96631977aa1ce100179b797c8a36163dacd49fa7c3a3925"
 
   url "https://github.com/leepokai/Codync/releases/download/v#{version}/codync-macos.dmg"
   name "Codync"
