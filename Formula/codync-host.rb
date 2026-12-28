@@ -4,7 +4,7 @@
 class CodyncHost < Formula
   desc "Host that runs coding agents (Claude Code, Codex, Cursor…) as Codync bots"
   homepage "https://www.codync.dev"
-  version "2.64.3"
+  version "2.66.1"
   license "Apache-2.0"
 
   base = "https://github.com/leepokai/Codync/releases/download/v#{version}/codync-host"
@@ -12,28 +12,28 @@ class CodyncHost < Formula
   on_macos do
     on_arm do
       url "#{base}-macos-arm64.tar.gz"
-      sha256 "087287ff28ec2d68d2b3c32948a1d6a6200c57fa07c30de98bdc4959d8588c08"
+      sha256 "2f0cdfcaec6c862de29275b961fc00c32e40de59598c3725337025277e02e357"
     end
     on_intel do
       url "#{base}-macos-x86_64.tar.gz"
-      sha256 "39dc9a27592a4dacf998c50b3eb9f7af218342a1a3801de61ae5bf588ecad15e"
+      sha256 "32fdd485cd1794ae902ee25d9648f43fbdd993fa8a602e545dc82af841f0a778"
     end
   end
 
   on_linux do
     on_arm do
       url "#{base}-linux-arm64.tar.gz"
-      sha256 "53a197f159cfda02d8683aae9a99e55a2beafcac01e4f3458940851462f4e7fb"
+      sha256 "d52f7aa7a830de43b9dbba0e21832cf151499754c899e4c32acd96c618cc286f"
     end
     on_intel do
       url "#{base}-linux-x86_64.tar.gz"
-      sha256 "a4402c8da622749b0ca1da45cef115a623343f720eaea48bba59e1b81071e5c1"
+      sha256 "2fa583ee371e8f0a928d37c662c42526edd3439b17e7871421a4cd116f42e01c"
     end
   end
 
   def install
     bin.install "codync-host"
-    # Linux: the Remote screen helper (needs the system's GStreamer and xdg-desktop-portal).
+    # Linux: the Remote screen helper. Optional: it needs the system's GStreamer, and the host does without it.
     bin.install "codync-screen" if OS.linux?
     # Linux: the computer-use driver bots act through (MIT, cua-driver.LICENSE).
     bin.install "cua-driver" if OS.linux?
@@ -44,6 +44,8 @@ class CodyncHost < Formula
       Start the host in the background and pair your phone:
         codync-host install
         codync-host pair
+      On Linux, Remote screen is optional: it needs the system's GStreamer 1.20 or newer, and the
+      Computers page in the app names what is missing.
     EOS
   end
 
